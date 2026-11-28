@@ -1,7 +1,7 @@
 # Cask template for marmyx77/homebrew-tap (Casks/lampboard.rb).
 #
-# Rendered by `Scripts/make-cask.sh` from a published release: 2.5.0 and
-# 0da97fbd451cf61e64cf8402e5c8227498dbd27c67dc6af35fb066fdc9e46f6e are the tag and the disk image's checksum. Two placeholders and
+# Rendered by `Scripts/make-cask.sh` from a published release: 2.5.1 and
+# c9629b11f8263021820afd7c1fccad69c1dcb8d57bb9e61bfa1c85e111bf87c9 are the tag and the disk image's checksum. Two placeholders and
 # `sed`, not `envsubst` — gettext is not on a clean Mac, and a release script
 # that fails on the machine cutting the release is worse than one extra sed.
 #
@@ -10,8 +10,8 @@
 # Measured before choosing it: `lampboard status` behaves identically run
 # through a symlink outside the bundle and run inside it.
 cask "lampboard" do
-  version "2.5.0"
-  sha256 "0da97fbd451cf61e64cf8402e5c8227498dbd27c67dc6af35fb066fdc9e46f6e"
+  version "2.5.1"
+  sha256 "c9629b11f8263021820afd7c1fccad69c1dcb8d57bb9e61bfa1c85e111bf87c9"
 
   url "https://github.com/marmyx77/lampboard/releases/download/v#{version}/LampBoard-#{version}.dmg"
   name "LampBoard"
