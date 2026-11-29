@@ -1,7 +1,7 @@
 # Cask template for marmyx77/homebrew-tap (Casks/lampboard.rb).
 #
-# Rendered by `Scripts/make-cask.sh` from a published release: 2.5.2 and
-# 76623c365893102ffbd3de3d66210242d93846be75c81d8669c96d188bc3c407 are the tag and the disk image's checksum. Two placeholders and
+# Rendered by `Scripts/make-cask.sh` from a published release: 2.6.0 and
+# 1f87aa10def011c3fa687eac16ed880044d392fae1d23291cf7d696f7833e7d5 are the tag and the disk image's checksum. Two placeholders and
 # `sed`, not `envsubst` — gettext is not on a clean Mac, and a release script
 # that fails on the machine cutting the release is worse than one extra sed.
 #
@@ -10,8 +10,8 @@
 # Measured before choosing it: `lampboard status` behaves identically run
 # through a symlink outside the bundle and run inside it.
 cask "lampboard" do
-  version "2.5.2"
-  sha256 "76623c365893102ffbd3de3d66210242d93846be75c81d8669c96d188bc3c407"
+  version "2.6.0"
+  sha256 "1f87aa10def011c3fa687eac16ed880044d392fae1d23291cf7d696f7833e7d5"
 
   url "https://github.com/marmyx77/lampboard/releases/download/v#{version}/LampBoard-#{version}.dmg"
   name "LampBoard"
@@ -23,8 +23,7 @@ cask "lampboard" do
   app "LampBoard.app"
   binary "#{appdir}/LampBoard.app/Contents/MacOS/lampboard"
 
-  # Opened on install. LampBoard has no Dock icon and its panel is the whole
-  # interface: a fresh install that launches nothing is a fresh install that
+  # Opened on install: a fresh install that launches nothing is a fresh install that
   # looks like it failed, and the caveats have already scrolled past by then.
   # Homebrew quarantines every cask and, since Homebrew 6, `--no-quarantine` is
   # gone. So the first launch raises the system's "downloaded from the Internet"
@@ -40,8 +39,17 @@ cask "lampboard" do
   # 2026, an install over ssh, with no screen to open it on). Steps rather than
   # a Ruby block: Homebrew 7 warns twice on every install of a cask that still
   # uses `postflight`, and asks for a report to this tap.
+  #
+  # An upgrade (the welcome was shown once) opens it with `-g`: it must not take the
+  # keyboard from the terminal it was typed in, and LampBoard comes back as it was.
+  # A first install opens it in front: macOS keeps a background app's welcome behind
+  # (measured).
   postflight_steps do
-    run "/usr/bin/open", args: ["-a", "{{appdir}}/LampBoard.app"], must_succeed: false
+    run "/bin/sh",
+        args: ["-c",
+               "defaults read com.lampboard.app setup.promptShown >/dev/null 2>&1 && exec open -g -a \"$0\"; exec open -a \"$0\"",
+               "{{appdir}}/LampBoard.app"],
+        must_succeed: false
   end
 
   uninstall quit: "com.lampboard.app"
@@ -60,9 +68,9 @@ cask "lampboard" do
       ]
 
   caveats <<~EOS
-    LampBoard is opening now: the panel appears in the corner of the screen.
-    It has no Dock icon and no menu bar item — the panel is the interface.
-    If it did not open (an install over ssh, say), open LampBoard from
+    LampBoard is opening now: its welcome first, then the Hub, its main window.
+    It is in the Dock, with a lamp in the menu bar and the lights in the corner
+    of the screen. If it did not open (an install over ssh, say), open LampBoard from
     Applications.
 
     macOS asks once, because Homebrew marks every download: a dialog saying
